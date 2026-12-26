@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>La lettre délavée</title>
+<meta property="og:title" content="La lettre délavée">
+<meta property="og:description" content="La pluie a effacé une adresse. Cinq énigmes pour la retrouver.">
+<style>
+*{box-sizing:border-box}
+:root{--fond:#12343b;--fond2:#0c272d;--papier:#e9f1f4;--encre:#1b2a4a;--rouge:#c8372d;--bleu:#2a5ca8;--clair:#d8e8ea;--doux:#9dbcc1;--jaune:#ffc94d;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace}
+html{background:var(--fond);color-scheme:dark}
+body{margin:0;color:var(--clair);font:17px/1.5 "Avenir Next",Avenir,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:auto;padding:20px 16px 56px}
+h1{font-size:19px;margin:0 0 14px;color:#fff}
+h2{font-size:27px;line-height:1.2;margin:0 0 12px;color:#fff;text-wrap:balance;outline:none}
+p{margin:0 0 14px}
+button,input{font:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+.env{position:relative;padding:9px;border-radius:5px;background:repeating-linear-gradient(-45deg,var(--rouge) 0 14px,#fff 14px 24px,var(--bleu) 24px 38px,#fff 38px 48px);box-shadow:0 14px 30px #0006}
+.pap{position:relative;background:var(--papier);color:var(--encre);border-radius:2px;min-height:196px;padding:76px 16px 16px 22px;overflow:hidden}
+.adr{font:600 17px/1.65 var(--mono)}
+.adr div{min-height:28px}
+.lave{display:inline-block;height:15px;border-radius:8px;vertical-align:middle;filter:blur(2.5px);opacity:.42;margin-right:9px;background:repeating-linear-gradient(97deg,#1b2a4a 0 5px,#5f7fa8 5px 11px,#1b2a4a88 11px 14px,#8fa9c6 14px 20px)}
+.mot{animation:encre .9s ease-out both}
+@keyframes encre{from{filter:blur(7px);opacity:0}to{filter:none;opacity:1}}
+.timbre{position:absolute;right:12px;top:12px;width:52px;height:62px}
+.cachet{position:absolute;right:38px;top:6px;width:92px;height:92px;opacity:0;transform:rotate(-14deg)}
+.fini .cachet{animation:tamp .45s .7s cubic-bezier(.2,1.5,.5,1) forwards}
+@keyframes tamp{from{opacity:0;transform:rotate(-14deg) scale(2.2)}to{opacity:.8;transform:rotate(-14deg) scale(1)}}
+#jeu{margin-top:28px}
+.pas{color:var(--doux);font-size:15px;margin:0 0 6px}
+.enigme{font-size:18px;white-space:pre-line}
+form{display:flex;gap:8px;margin-top:18px}
+input[type=text]{flex:1;min-width:0;height:50px;padding:0 14px;border-radius:8px;border:2px solid var(--doux);background:var(--fond2);color:#fff;font-size:18px}
+input::placeholder{color:#86a5aa}
+.b{min-height:50px;padding:10px 20px;border:0;border-radius:8px;background:var(--jaune);color:#2b1f00;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.b.s{background:none;border:2px solid var(--doux);color:var(--clair)}
+.lien{background:none;border:0;color:var(--clair);text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0}
+#msg{min-height:26px;margin:12px 0 4px;color:var(--jaune)}
+#ind p{background:var(--fond2);border-radius:8px;padding:10px 14px;margin:0 0 8px;font-size:16px}
+.code{font:600 20px/1.5 var(--mono);background:var(--fond2);border-radius:8px;padding:14px;color:#fff;letter-spacing:.04em;margin-bottom:14px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--jaune)}
+.cran{display:flex;justify-content:space-between;color:var(--doux);font-size:15px}
+.rose{position:relative;width:min(290px,84vw);aspect-ratio:1;margin:14px auto}
+.rose svg{position:absolute;inset:17%;width:66%;height:66%}
+.rose svg g{transition:transform .5s cubic-bezier(.3,1.5,.5,1);transform-origin:50px 50px}
+.rose button{position:absolute;width:50px;height:50px;margin:-25px;border-radius:50%;border:2px solid var(--doux);background:var(--fond2);color:#fff;font-weight:700}
+.rose button[aria-pressed=true]{background:var(--jaune);color:#2b1f00;border-color:var(--jaune)}
+.essais{list-style:none;padding:0;margin:0 0 16px}
+.essais li{display:flex;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid #ffffff22;font-size:16px;line-height:1.3}
+.essais b{font:700 21px var(--mono);letter-spacing:.16em;color:#fff}
+.cad{display:flex;justify-content:center;gap:10px;margin:18px 0}
+.mol{display:flex;flex-direction:column;align-items:center;background:var(--fond2);border-radius:10px;width:62px}
+.mol button{width:62px;height:46px;border:0;background:none;color:var(--doux);font-size:18px}
+.mol output{font:700 32px/48px var(--mono);color:#1b2a4a;background:var(--papier);width:100%;text-align:center}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.acts .b{flex:1 1 180px}
+footer{margin-top:26px;border-top:1px solid #ffffff22;padding-top:8px}
+.non{animation:non .3s}
+@keyframes non{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>La lettre délavée</h1>
+<div class="env" id="env"><div class="pap">
+<svg class="timbre" viewBox="0 0 52 62" aria-hidden="true"><rect x="2" y="2" width="48" height="58" fill="#2a5ca8" stroke="#fff" stroke-width="4" stroke-dasharray="4 3"/><path d="M26 13c7 9 11 14 11 20a11 11 0 0 1-22 0c0-6 4-11 11-20z" fill="#e9f1f4"/><path d="M20 34a6 6 0 0 0 6 6" fill="none" stroke="#2a5ca8" stroke-width="2.5" stroke-linecap="round"/><path d="M10 52q4-4 8 0t8 0 8 0 8 0" fill="none" stroke="#ffc94d" stroke-width="2.5"/></svg>
+<svg class="cachet" viewBox="0 0 92 92" aria-hidden="true" fill="none" stroke="#c8372d"><circle cx="46" cy="46" r="42" stroke-width="3"/><circle cx="46" cy="46" r="35" stroke-width="1.5"/><path d="M29 47l12 12 23-26" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="adr" id="adr"></div>
+</div></div>
+<section id="jeu"></section>
+<footer><button class="lien" id="reset">Recommencer du début</button></footer>
+</main>
+<script>
+// Les réponses ne sont pas dans ce fichier : chaque étape est chiffrée avec la réponse précédente.
+const K=(()=>{const p=[];for(let i=2;p.length<64;i++)if(p.every(q=>i%q))p.push(i);return p.map(q=>{const c=Math.cbrt(q);return ((c-Math.floor(c))*4294967296)|0})})();
+const oct=s=>new TextEncoder().encode(s);
+function sha(b){
+  const H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],L=b.length,m=new Uint8Array(((L+72)>>6)<<6),v=new DataView(m.buffer),w=new Int32Array(64),r=(x,n)=>x>>>n|x<<32-n;
+  m.set(b);m[L]=128;v.setUint32(m.length-4,L*8);
+  for(let o=0;o<m.length;o+=64){
+    for(let i=0;i<64;i++)w[i]=i<16?v.getInt32(o+i*4):w[i-16]+(r(w[i-15],7)^r(w[i-15],18)^w[i-15]>>>3)+w[i-7]+(r(w[i-2],17)^r(w[i-2],19)^w[i-2]>>>10)|0;
+    let [a,B,c,d,e,f,g,h]=H;
+    for(let i=0;i<64;i++){const t=h+(r(e,6)^r(e,11)^r(e,25))+(e&f^~e&g)+K[i]+w[i]|0,u=(r(a,2)^r(a,13)^r(a,22))+(a&B^a&c^B&c)|0;h=g;g=f;f=e;e=d+t|0;d=c;c=B;B=a;a=t+u|0}
+    [a,B,c,d,e,f,g,h].forEach((x,i)=>H[i]=H[i]+x|0);
+  }
+  const o=new Uint8Array(32),q=new DataView(o.buffer);H.forEach((x,i)=>q.setInt32(i*4,x));return o;
+}
+const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z0-9]+/).filter(x=>x&&!/^(le|la|les|l|un|une|de|du|des|d|boulevard|boul|blvd|bd|place|avion|ville|ile|quartier)$/.test(x)).join('');
+function deriver(c,r){let h=sha(oct(c+'|'+r));for(let i=0;i<20000;i++)h=sha(h);return hex(h)}
+const flux=(k,b)=>{const o=new Uint8Array(b.length);for(let i=0;i<b.length;i+=32){const f=sha(oct(k+'#'+i));for(let j=0;j<32&&i+j<b.length;j++)o[i+j]=b[i+j]^f[j]}return o};
+const marque=k=>hex(sha(oct(k+'!'))).slice(0,16);
+function ouvrir(k,c){if(c[0]!==marque(k))return null;return new TextDecoder().decode(flux(k,Uint8Array.from(atob(c[1]),x=>x.charCodeAt(0))))}
+
+const DATA={"debut":{"type":"texte","titre":"La ville qui fait demi-tour","enigme":"La pluie a effacé l’adresse de cette lettre. Chaque énigme résolue en fait réapparaître un morceau.\n\nJe suis une ville posée sur une île. Lis-moi de gauche à droite ou de droite à gauche, j’ai toujours le même nom.","indices":["Cinq lettres, au Québec.","La ligne orange du métro passe sous la rivière des Prairies pour me rejoindre depuis Montréal."]},"coffres":[["af2e20dbe395872b","FHSDE7Mpigdnbh9uITAw7DalchPgmcbYnS1yJWbR5lD5QkAoqu0dLhPERcNWF0pTU32PEHzu3qL6o1f2Sb9c1iYdrNJPHvzRlDcGk2zxL2MF5Ef+Rh6Q36VrOi/UOm5P6gEP1SxqSUcxfQqJY0e2qFBFd4uBFIdQvm3SYGjL/+lreV3C/bFeXjNXHIcV77LITB92Zqs7SJ2C/fcwqwreKuMwDSkbslSUf1ysivhpCRrxBrQQXCX/bC/KP3nFVz+hbr6rJsOoAcrD79MkCiWHl4Dv7sD6Hyo4nzETxHWLrv8Vg6hhOl31dXzg5YeJu4Jim+XiOFJ/8VwcfiPlpovB0LEhHS3HPmg2vm1wrhakYxQWzgDpgFd1ubMH/C/tDYjUGRlSit58RIj294twulGq6RGY3iMJ01ia0P98D8yyslGia+ALpTTaM5yyHKogkIZse9V3C7d/HR5TdM6VOpg7FHhJPyUrGz4vkjOMHfkTbPpo6Xs3m/CTyCzRMQr/sj0sdMpOZWj+ANpjxIfTblLTeq9WCl6x5M72ae8mEj+U7Fsdp/T0f3UaDskQZsfzs2gEh2MfFDtnX8karuom02rYkS7TkHlnhUp5vPEr0jTcVDwsLbloviTQhXPxhlhz4ic+4lGxQg=="],["a758add590c98022","9RJsZZ7nfM0HInL9Q+/xS/woZsX1+65OYhEINm3eSD6jasLqAMrBglaiNOlqKfgOjjMe5cES38erKt6TGghYZw6cdQ4LP9sFmn1mKkBNP1ra1qzjdmhsjd+eel9zEAtUUkLGAGyJ4iejRMTqcDmUfA6Y4MlGwlHKlQ7brp+A46YTPlyHLIGtW7R6WVBqsxhJwygiIuOCAFSTBFMWeryM4ovBviAJZRKszGBTrYitAzWpx424LjEfEIW7YLmRuGptOpg1HidBh0WDpSyBzBYXrjdAcRJ5Jvyr739BRfb7qzU0lwgkTdchNpkLHMa8BTuSOSFMTnfuyOjOl4WsxOAIHtfk7Zamg4yBo+y5sH1jkjkhr3EmyMWBvBTMbV6x+jDIDJ+TcmImv89IkDTQKuZrb2k0HRQ8s6AvkMl2DmA4DGPf6LZEBj9pRRjYOQlGltem8n11mZAbRGUZb3IPmmh6uP4GsXmdM9dq5Z4LZaPvClGhHWrf3gRz2rnXhKSvKFVEs1AUt7fIaoXsgLoz5ViIOzY="],["dac839ba04a3466a","36eiKagMu07+nzabi8ekW2hCRKPgYk3ddGkQMh18VYw1jelN84Qjd6ZsnTBZcYL4CpMWsHQWjUYj7FS+7+nXTaUTAIyA2rDdfU76Zxiw4n0BB0fT+zNNxJzsvsCu0hXF7PYDcgcsQ+PX9Gn9X5Mcx37R78bz56XkrV375WV17ugTMa/wmag1iJ5OdP+Q0wr2f70qiaQp702jPMHfi8JPTmXa5JOhQXWJrlPSVcAnZvW3ZhJIuUp4e5dUGiNYNxslMF4PfEgOULKnMwVmqvb1a0I5/rSDoXnRQLghniKzY0dgCtCxbkVlLV1kxtrqK24jaawp3DpC8iz74nA8WSzxrf7akO5PTuZKtPKCO9LL2cEOVuCKU/eqpYd3wuN6opXHFJ+sK0dug9ICcQardWecMyNvLUkPyt7trIsYAkQSI39RQuGlqujH97D6PxAZU/u1RPsNxz3jw1vEjt+W8eYW/x63+ZmIM8+jJ72JWkcYvg=="],["ec6e94ba9d3a40d5","k/hsmsKmxJDqkFiwQSpiVlFPzTrXha128xY2Gjp3J80UkmJ/U+bkzJHxKdMOX/Ny1Y81h+qlHrWjTP4Ihac9nHy+aKDiP38EC2mIQL4L9+u3JE20B1/2d+Vhsh3Wxj5HUxoRATuukKYlgWoei4pbzJUXGk1qRsQ+aLLz3XSscaqU5i5AP+9zAzd4lbCr7ToR2t749lfDK2REWj/kTgeoAZdDgbvoATwEqd25d/3jB/i38bIPuHQtrlvV9Xc+xU5l0wQNAtxSvMsW6C0cFXKAnHS2ufBpKafMTQNy8KOOhceIx39SDngpCJ3A8TvVFlPhoKse+2y4efXJ9aM8LX4MsMAC6EyFeeNb4WmY1o0Ix4D+y5+hSWLPJ1ybjOfJSazXJ4cevZAO33FF+eXDHHUVuIyFN5tGEPsx/pndFAiwAPPdOuPUC75G3SCgR791+ANjjZue/i1qEvizzl7Ri0J+jLBjM3sRbEiacBQAMIwRnpp5sAyNC5qtB/AZjYiL++lI+PRYQ3VSlJWIxj4qEC/HKloQkeykQ6kUtUxMcjhx2JDk4i87+/mKEE+ZUcf6kmUlZff9uV1ZWqnPvp+x5zy+omg4WxYNubj8+hnNN1VbwbGgMWZfWSHur+ShwPmSXvhAc4I9TQQaCoy8P4xsM0aTW9rzqz1qCAmHPCJwzsavPRHvB7eBsUqaM/Ctvn2f4ztIfgYFVpXLXlFt0KWBVjz6IcBgPh/B0UE7ZtnmTVNaz+AqTNT2PuAiMepGarTi0M+5bCxK5xezDUsNuXeK91RUOW5Dy5s1RbzSl2eDCNWGPBnJ0eb7/l0u+rG+1E8Vd+psRhs0PVGMFElyraM6Xul7BWeV8Tl4ElNDRxxsVcLVpdhSqAq5vSAnREAqmRoiw7j02QLkSCGeAoWql3kLuMEjxDbq"],["842b774b896bf088","idBT6dN4uqCrJwIbW0Msxhv6vMZF5gmVLX203xgVixtJCo1e1ASLriizATzakVc1bQb+yvaFpE8N/mCe3j2mKcZsIgyMkMbQiTYicTFIxVEHTSjo2w0lQ+FtIWeP89rTx8I7m2+CSejG8AGDP843c792GPf+A5uLvzPzQPlObVS+N4VEUZb81gKXY4GMP4I8p5fBBj3//etGpgBW/ubII5u1+0iktE47fPDge+ZXsnxU6u4QBr9nj1FN4+0NmljKsaHM3q63u7+fGQ+1AzWa6bKY1ifWncEpY0Z3bd8LW/mZhZkftmDEr6DDauRx8N/E2Hivp0h7u2GisKB9i9OgVehUU9Q14mFdGSGDrQIhEVl89Nlyhz/5NkwxplAxVDJtmzFTV4PBx8+nbEvHatp8izcFyBEl4NIh3VLqSBlwsbdgzg=="]]};
+const $=s=>document.querySelector(s),CLE='lettre-delavee-1';
+let cle='',etape=DATA.debut,n=0,frags={},rep=[],nouv=[];
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p)a in e?e[a]=p[a]:e.setAttribute(a,p[a]);e.append(...k);return e};
+const lire=()=>{try{return JSON.parse(localStorage.getItem(CLE))||[]}catch(e){return[]}};
+const garder=()=>{try{localStorage.setItem(CLE,JSON.stringify(rep))}catch(e){}};
+function tenter(r){
+  r=norm(r);if(!r)return false;
+  const k=deriver(cle,r),s=ouvrir(k,DATA.coffres[n]);
+  if(!s)return false;
+  cle=k;etape=JSON.parse(s);n++;rep.push(r);nouv=Object.keys(etape.frags);Object.assign(frags,etape.frags);return true;
+}
+function adresse(){
+  $('#adr').replaceChildren(...[[['num',56]],[['rue',190],['dir',38]],[['quart',118]],[['ville',150]]].map(l=>el('div',{},...l.map(([c,w])=>{
+    if(frags[c])return el('span',{className:nouv.includes(c)?'mot':'',textContent:frags[c]+' '});
+    const s=el('span',{className:'lave',role:'img','aria-label':'mot effacé'});s.style.width=w+'px';return s;}))));
+  $('#env').classList.toggle('fini',!!etape.fin);
+}
+function valider(r){
+  if(tenter(r)){garder();rendre(true);return}
+  const m=$('#msg');m.textContent='';setTimeout(()=>m.textContent=etape.non||'Ce n’est pas ça. Essaie encore.',30);
+  const z=$('#zone');z.classList.remove('non');void z.offsetWidth;z.classList.add('non');
+}
+function champ(label){
+  const i=el('input',{type:'text',placeholder:'Ta réponse',autocomplete:'off',spellcheck:false,'aria-label':label});
+  return el('form',{onsubmit:e=>{e.preventDefault();valider(i.value)}},i,el('button',{className:'b',textContent:'Valider'}));
+}
+const zones={
+  texte:()=>[champ('Ta réponse')],
+  roue(){
+    const c=el('div',{className:'code'}),v=el('span'),r=el('input',{type:'range',min:0,max:25,value:0,'aria-label':'Décalage des lettres'});
+    const maj=()=>{const d=+r.value;c.textContent=etape.code.replace(/[A-Z]/g,x=>String.fromCharCode((x.charCodeAt(0)-65-d+26)%26+65));v.textContent='Décalage : '+d};
+    r.oninput=maj;maj();
+    return [c,r,el('div',{className:'cran'},v,el('span',{textContent:'Glisse le curseur'})),champ('Nom du quartier')];
+  },
+  rose(){
+    const noms=[['N','nord'],['NE','nord-est'],['E','est'],['SE','sud-est'],['S','sud'],['SO','sud-ouest'],['O','ouest'],['NO','nord-ouest']];
+    const d=el('div',{className:'rose'});
+    d.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#0c272d" stroke="#9dbcc1" stroke-width="1.5"/><g><path d="M50 9l9 41H41z" fill="#c8372d"/><path d="M50 91l9-41H41z" fill="#e9f1f4"/></g><circle cx="50" cy="50" r="4" fill="#12343b"/></svg>';
+    let choix='';const g=d.querySelector('g');
+    noms.forEach(([c,nom],i)=>{const a=i*Math.PI/4,b=el('button',{type:'button',textContent:c,'aria-label':nom,'aria-pressed':'false'});
+      b.style.left=50+41*Math.sin(a)+'%';b.style.top=50-41*Math.cos(a)+'%';
+      b.onclick=()=>{choix=nom;g.style.transform='rotate('+i*45+'deg)';d.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b))};d.append(b)});
+    return [d,el('button',{className:'b',style:'width:100%',textContent:'Partir par là',onclick(){choix?valider(choix):$('#msg').textContent='Choisis d’abord une direction.'}})];
+  },
+  cadenas(){
+    const v=[0,0,0,0];
+    const l=el('ul',{className:'essais'},...etape.essais.map(([c,t])=>el('li',{},el('b',{textContent:c}),el('span',{textContent:t}))));
+    const d=el('div',{className:'cad'},...v.map((_,i)=>{const o=el('output',{textContent:0});const t=q=>()=>{v[i]=(v[i]+q+10)%10;o.textContent=v[i]};
+      return el('div',{className:'mol'},el('button',{type:'button',textContent:'▲','aria-label':'Augmenter le chiffre '+(i+1),onclick:t(1)}),o,el('button',{type:'button',textContent:'▼','aria-label':'Diminuer le chiffre '+(i+1),onclick:t(-1)}))}));
+    return [l,d,el('button',{className:'b',style:'width:100%',textContent:'Ouvrir le cadenas',onclick:()=>valider(v.join(''))})];
+  }
+};
+function rendre(bouge){
+  adresse();const j=$('#jeu');
+  const h=el('h2',{textContent:etape.titre,tabIndex:-1});
+  if(etape.fin){
+    const c=el('button',{className:'b s',textContent:'Copier l’adresse',async onclick(){try{await navigator.clipboard.writeText(etape.adresse);c.textContent='Adresse copiée'}catch(e){c.textContent='Copie impossible ici'}}});
+    j.replaceChildren(h,el('p',{className:'enigme',textContent:etape.enigme}),el('div',{className:'acts'},el('a',{className:'b',href:etape.carte,target:'_blank',rel:'noopener',textContent:'Ouvrir dans Maps'}),c));
+  }else{
+    let k=0;const ind=el('div',{id:'ind','aria-live':'polite'}),bi=el('button',{className:'lien',textContent:'Voir un indice',onclick(){ind.append(el('p',{textContent:etape.indices[k++]}));if(k>=etape.indices.length)bi.remove();else bi.textContent='Voir un autre indice'}});
+    j.replaceChildren(el('p',{className:'pas',textContent:'Énigme '+(n+1)+' sur '+DATA.coffres.length}),h,el('p',{className:'enigme',textContent:etape.enigme}),el('div',{id:'zone'},...zones[etape.type]()),el('p',{id:'msg',role:'status'}),ind,bi);
+  }
+  $('#reset').hidden=!n;
+  if(bouge){h.focus({preventScroll:true});scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+}
+$('#reset').onclick=()=>{rep=[];garder();cle='';etape=DATA.debut;n=0;frags={};nouv=[];rendre(true)};
+for(const r of lire())if(!tenter(r))break;
+nouv=[];rendre();
+</script>
+</body>
+</html>
