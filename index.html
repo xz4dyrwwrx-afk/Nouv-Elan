@@ -116,7 +116,7 @@ const garder=()=>{try{localStorage.setItem(CLE,JSON.stringify(rep))}catch(e){}};
 const notes=()=>{try{return JSON.parse(localStorage.getItem(CLE+'-m'))||[]}catch(e){return[]}};
 const noter=l=>{try{localStorage.setItem(CLE+'-m',JSON.stringify(l))}catch(e){}};
 // Temps de réflexion (en secondes) avant que l'indice soit proposé
-const DELAI=1200,SUIVANT=300;let horloge,actif,tps=null;
+const DELAI=15,SUIVANT=300;let horloge,actif,tps=null;
 const chrono=x=>{if(x)tps=x;if(!tps)try{tps=JSON.parse(localStorage.getItem(CLE+'-t'))}catch(e){}
   if(!tps||tps.n!==n)tps={n,s:0,vu:false};try{localStorage.setItem(CLE+'-t',JSON.stringify(tps))}catch(e){}return tps};
 function tenter(r){
